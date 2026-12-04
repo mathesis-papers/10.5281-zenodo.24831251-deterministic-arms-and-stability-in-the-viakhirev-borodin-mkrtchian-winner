@@ -5,13 +5,15 @@
 We give a mixture proof of the sharp independent expected-maximum bound of Viakhirev, Borodin and Mkrtchian (arXiv:2610.31948v1, 22 October 2026, Theorem 3) and prove their conjecture that equality requires a deterministic arm (§7 and Appendix D.5, ‘Remark (conjecture)’). We further show that the cascade with one zero arm is the unique equality case up to permutation and scale. At fixed positive total variance, nearly attaining marginals approach the cascade up to permutation in quadratic Wasserstein distance.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.24831252](https://doi.org/10.5281/zenodo.24831252)
+- Concept DOI: [https://doi.org/10.5281/zenodo.24831251](https://doi.org/10.5281/zenodo.24831251)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [viakhirev-borodin-mkrtchian-deterministic-arm](https://mathesis-omega-research.apps.chrono-ai.fun/papers/viakhirev-borodin-mkrtchian-deterministic-arm?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Deterministic Arms and Stability in the Viakhirev–Borodin–Mkrtchian Winner's Bias Bound. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/viakhirev-borodin-mkrtchian-deterministic-arm?version=2
+Haobo Ma, Wenlin Zhang (2026). Deterministic Arms and Stability in the Viakhirev–Borodin–Mkrtchian Winner's Bias Bound. Mathesis, version 2. https://doi.org/10.5281/zenodo.24831252
 
 ## Statement progress
 
