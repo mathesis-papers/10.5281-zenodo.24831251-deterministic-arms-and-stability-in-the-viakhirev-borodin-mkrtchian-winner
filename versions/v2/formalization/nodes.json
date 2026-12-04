@@ -1,0 +1,124 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:viakhirev-borodin-mkrtchian-deterministic-arm:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "117b6475edd4a52d361ce38a587d1fcf21365c57",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/117b6475edd4a52d361ce38a587d1fcf21365c57/D5/S3/Estimation/WinnersBiasDeterministicArm.lean"
+      },
+      "lineage": "collected:viakhirev-borodin-mkrtchian-deterministic-arm:s1",
+      "macros": {
+        "\\E": "\\mathbb E",
+        "\\Var": "\\operatorname{Var}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "viakhirev-borodin-mkrtchian-deterministic-arm",
+      "scope": "in_scope",
+      "statement": "Under the hypotheses above,\n\\begin{equation}\n\\E[\\max_{1\\le i\\le M} Z_i]\\le \\sqrt{\\frac{M-1}{2M}V}.\n\\end{equation}\nIf $V>0$, equality holds if and only if, after a permutation, $Z_M=0$ almost surely and for some $s>0$ the law of $Z_k$ for $1\\le k<M$ is\n\\begin{equation}\nZ_k=\\begin{cases}\nks & \\text{with probability }1/(k+1),\\\\\n-s & \\text{with probability }k/(k+1).\n\\end{cases}\n\\end{equation}\nIn particular exactly one arm is deterministic at equality. The scale is $s=\\sqrt{2V/(M(M-1))}$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Deterministic Arms and Stability in the Viakhirev–Borodin–Mkrtchian Winner's Bias Bound",
+      "toolchain": null,
+      "version": 2,
+      "work": "viakhirev-borodin-mkrtchian-deterministic-arm"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:viakhirev-borodin-mkrtchian-deterministic-arm:2:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "117b6475edd4a52d361ce38a587d1fcf21365c57",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/117b6475edd4a52d361ce38a587d1fcf21365c57/D5/S3/Estimation/WinnersBiasDeterministicArm.lean"
+      },
+      "lineage": "collected:viakhirev-borodin-mkrtchian-deterministic-arm:s2",
+      "macros": {
+        "\\E": "\\mathbb E",
+        "\\Var": "\\operatorname{Var}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "viakhirev-borodin-mkrtchian-deterministic-arm",
+      "scope": "in_scope",
+      "statement": "At fixed $V>0$, if exactly $j\\in\\{1,\\ldots,M-1\\}$ arms are nondeterministic, the sharp maximum of $\\E[\\max_i Z_i]$ is $\\sqrt{G_j V}$, attained only by the $j$-arm cascade with $M-j$ zero arms. If all $M$ arms are nondeterministic, the supremum is $\\sqrt{G_{M-1}V}$ and is not attained.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Deterministic Arms and Stability in the Viakhirev–Borodin–Mkrtchian Winner's Bias Bound",
+      "toolchain": null,
+      "version": 2,
+      "work": "viakhirev-borodin-mkrtchian-deterministic-arm"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:viakhirev-borodin-mkrtchian-deterministic-arm:2:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "117b6475edd4a52d361ce38a587d1fcf21365c57",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/117b6475edd4a52d361ce38a587d1fcf21365c57/D5/S3/Estimation/WinnersBiasDeterministicArm.lean"
+      },
+      "lineage": "collected:viakhirev-borodin-mkrtchian-deterministic-arm:s3",
+      "macros": {
+        "\\E": "\\mathbb E",
+        "\\Var": "\\operatorname{Var}"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "viakhirev-borodin-mkrtchian-deterministic-arm",
+      "scope": "in_scope",
+      "statement": "Fix $M\\ge2$ and $V>0$. For any sequence of independent centered families with total variance $V$ and expected maxima tending to $\\sqrt{G_{M-1}V}$, the minimum, over permutations of the marginals, of the sum of their squared quadratic Wasserstein distances to the cascade marginals in \\eqref{eq:cascade} (including the zero arm) tends to zero. In particular, for a prescribed variance profile the bound can be approached only if the profile is a permutation of $(0,s^2,2s^2,\\ldots,(M-1)s^2)$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Deterministic Arms and Stability in the Viakhirev–Borodin–Mkrtchian Winner's Bias Bound",
+      "toolchain": null,
+      "version": 2,
+      "work": "viakhirev-borodin-mkrtchian-deterministic-arm"
+    }
+  ]
+}

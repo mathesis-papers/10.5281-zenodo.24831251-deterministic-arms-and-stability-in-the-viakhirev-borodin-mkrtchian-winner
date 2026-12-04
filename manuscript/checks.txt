@@ -1,0 +1,4 @@
+Strict inequality for 9324 ordered nondegenerate binary families (2–5 arms).
+Equality for 27 cascades with one zero arm (2–10 arms).
+Strict inequality for 24 shortened cascades with two zero arms (3–10 arms).
+Unchanged expected maximum and increased variance in 81 perturbed cascades (2–10 arms).

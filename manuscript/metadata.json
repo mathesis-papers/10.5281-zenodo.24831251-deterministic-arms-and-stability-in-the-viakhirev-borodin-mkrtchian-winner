@@ -1,0 +1,23 @@
+{
+  "id": "viakhirev-borodin-mkrtchian-deterministic-arm",
+  "revision": 2,
+  "problem_ids": [
+    "viakhirev-borodin-mkrtchian-deterministic-arm"
+  ],
+  "topic": "Equality in the sharp bound for the expected maximum of independent centered arms",
+  "title": "Deterministic Arms and Stability in the Viakhirev–Borodin–Mkrtchian Winner's Bias Bound",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "We give a mixture proof of the sharp independent expected-maximum bound of Viakhirev, Borodin and Mkrtchian (arXiv:2610.31948v1, 22 October 2026, Theorem 3) and prove their conjecture that equality requires a deterministic arm (§7 and Appendix D.5, ‘Remark (conjecture)’). We further show that the cascade with one zero arm is the unique equality case up to permutation and scale. At fixed positive total variance, nearly attaining marginals approach the cascade up to permutation in quadratic Wasserstein distance.",
+  "summary": "At positive total variance, independent centered square-integrable real arms attaining the sharp expected-maximum bound are exactly the scaled cascade with one zero arm. At fixed total variance every near-attainer approaches this cascade up to permutation in quadratic Wasserstein distance. The pinned Lean declarations prove deterministic-arm necessity and strictness for nondegenerate two-point products; the full classification and stability have written proofs.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/117b6475edd4a52d361ce38a587d1fcf21365c57/D5/S3/Estimation/WinnersBiasDeterministicArm.lean"
+}

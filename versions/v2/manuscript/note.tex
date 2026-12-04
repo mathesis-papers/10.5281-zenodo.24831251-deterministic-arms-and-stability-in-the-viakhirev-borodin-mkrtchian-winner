@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Deterministic Arms and Stability in the Viakhirev--Borodin--Mkrtchian Winner's Bias Bound},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Independent expected maxima; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+
+\title{Deterministic Arms and Stability in the\\ Viakhirev--Borodin--Mkrtchian Winner's Bias Bound}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore; ChronoAI Pte Ltd, Singapore}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a mixture proof of the sharp independent expected-maximum bound of Viakhirev, Borodin and Mkrtchian (arXiv:2610.31948v1, 22 October 2026, Theorem~3) and prove their conjecture that equality requires a deterministic arm (\S7 and Appendix~D.5, ``Remark (conjecture)''). We further show that the cascade with one zero arm is the unique equality case up to permutation and scale. At fixed positive total variance, nearly attaining marginals approach the cascade up to permutation in quadratic Wasserstein distance. Strictness for nondegenerate two-point laws passes to arbitrary centered marginals by a mixture whose equality conditions force each nonzero arm to have two-point support.
+\end{abstract}
+
+\section{Equality in the sharp bound}
+
+For $M\ge 2$, let $Z_1,\ldots,Z_M$ be independent, centered real random variables with finite second moments; an \emph{arm} is one of these variables. Write $V=\sum_{i=1}^M \Var(Z_i)$. Viakhirev, Borodin and Mkrtchian \cite{vbm} proved the sharp bound. Their Theorem~3 shows that the bound is attained by the cascade with one deterministic zero arm, and their Section~7 and Appendix~D.5 leave open whether every attaining configuration must contain a deterministic arm (proved there for $M=2$). Theorem~\ref{thm:main} settles this and further shows that the cascade, up to permutation and scale, is the only equality case. Their Theorem~2 concerns the floor imposed from the outset. The argument below gives the equality conditions both with and without that imposed floor.
+
+\begin{theorem}\label{thm:main}
+Under the hypotheses above,
+\begin{equation}\label{eq:bound}
+\E[\max_{1\le i\le M} Z_i]\le \sqrt{\frac{M-1}{2M}V}.
+\end{equation}
+If $V>0$, equality holds if and only if, after a permutation, $Z_M=0$ almost surely and for some $s>0$ the law of $Z_k$ for $1\le k<M$ is
+\begin{equation}\label{eq:cascade}
+Z_k=\begin{cases}
+ks & \text{with probability }1/(k+1),\\
+-s & \text{with probability }k/(k+1).
+\end{cases}
+\end{equation}
+In particular exactly one arm is deterministic at equality. The scale is $s=\sqrt{2V/(M(M-1))}$.
+\end{theorem}
+
+\section{Two-point laws}
+
+Consider an ordered list of $n$ independent centered nondegenerate two-point arms. Arm $i$ takes an up-value $u_i>0$ with probability $p_i\in(0,1)$ and the down-value $-p_i u_i/q_i$ with probability $q_i=1-p_i$. Its standard deviation is $\sigma_i=u_i\sqrt{p_i/q_i}$. Write $Q_i=\prod_{j<i}q_j$, $P=Q_{n+1}$ and $r_i=Q_i p_i$ for the probability that $i$ is the first up arm. Put $G_n=n/(2(n+1))$, including $G_0=0$.
+
+With a deterministic zero floor, order the arms by decreasing $u_i$. The maximum is then $u_i$ when $i$ is the first up arm and zero when all arms are down. Thus its expectation is the scalar product of $(\sigma_i)_i$ with coefficients $e_i=Q_i\sqrt{p_iq_i}$. The coefficient energy is
+\begin{equation}\label{eq:energy}
+H=\sum_{i=1}^n e_i^2=\frac{1-P^2-\sum_{i=1}^n r_i^2}{2}\le G_n.
+\end{equation}
+Indeed, $2e_i^2=Q_i^2-Q_{i+1}^2-r_i^2$; the $n+1$ nonnegative numbers $P,r_1,\ldots,r_n$ sum to one. Cauchy--Schwarz bounds the expected maximum by $\sqrt{G_n\sum_i\sigma_i^2}$. When $n\ge1$, equality requires $P=r_i=1/(n+1)$ for all $i$ and $\sigma_i=\lambda e_i$ for one $\lambda>0$. Consequently $p_i=1/(n+2-i)$ and $u_i=\lambda Q_{i+1}$. On reversing the order these are the $n$ nonzero laws in \eqref{eq:cascade} with $s=\lambda/(n+1)$. Conversely those laws give the two equalities. If $n=0$ the floor is the maximum identically.
+
+Now suppose all $M$ arms are nondegenerate. Keep the ordering by decreasing $u_i$, and choose $k$ whose down-value is largest. The expectation is again a scalar product with $(\sigma_i)_i$, but the all-down event reduces coefficient $e_k$ to $e_k(1-T)$, where $T=\prod_{j>k}q_j$. We claim that the resulting energy is at most $G_{M-1}$, strictly if $k<M$.
+
+First consider the sublist starting at $k$, with $t=M-k$ arms after $k$. In this sublist the energy is $xq(1-T)^2+q^2 H_{\rm tail}$, where $x=p_k$, $q=1-x$, and $H_{\rm tail}$ is \eqref{eq:energy} for the last $t$ arms. If $t=0$ the energy is zero, equal to $G_0$. If $t\ge1$, applying Cauchy--Schwarz to the $t$ first-up probabilities, which sum to $1-T$, gives
+\[
+H_{\rm tail}\le \Psi_t(T):=\tfrac12\bigl(1-T^2-(1-T)^2/t\bigr).
+\]
+The identity of \cite[Appendix~E]{vbm} reads
+\begin{align*}
+G_t-xq(1-T)^2-q^2\Psi_t(T)
+={}&\frac{\bigl(t-(t+1)q(1-T)\bigr)^2}{2t(t+1)}\\
+&+xTq(1-T)>0,
+\end{align*}
+as $0<T<1$ and $x,q>0$. To prepend an arm with down probability $b$, an energy bound $G_j$ becomes $b(1-b)+b^2G_j\le G_{j+1}$: the difference is $((j+2)b-(j+1))^2/(2(j+1)(j+2))$. Any strict gap remains strict because $b>0$. Iteration gives the claim. If $k<M$, the strict energy bound gives strictness in \eqref{eq:bound}. If $k=M$, the last coefficient is zero but $\sigma_M>0$, and at least the first coefficient is positive. Cauchy--Schwarz is then strict. This proves strictness whenever all $M$ arms are nondegenerate two-point laws.
+
+\section{Mixtures and equality}
+
+We use a centered two-point mixture, a general type of representation studied by Pinelis \cite[Theorem~2.2]{pinelis}. The following explicit measure suffices. For a centered law $\mu$ on $\mathbb R$ with a finite second moment, write $\mu_+$ for its restriction to $(0,\infty)$ and $\mu_-$ for the image of its restriction to $(-\infty,0)$ under $z\mapsto -z$. Their first moments coincide; call the common value $m$. If $m=0$ the law is $\delta_0$. Otherwise let
+\[
+\nu(da,db)=\frac{a+b}{m}\,\mu_+(da)\mu_-(db),\qquad a,b>0.
+\]
+Mix the centered law supported at $(a,-b)$ with weights $b/(a+b),a/(a+b)$ against $\nu$, and include the component $\delta_0$ with weight $\mu(\{0\})$. Integrating the up weight over $b$ yields $\mu_+(da)$, and integrating the down weight over $a$ yields $\mu_-(db)$. These identities recover $\mu$ and show that the mixing weights total one. The component variance is $ab$, or zero for $\delta_0$.
+
+Choose the components independently across arms. Given the selected components, let $D$ be the sum of their variances and $B$ the expected maximum under their product law. By the marginal identities and Fubini, $\E D=V$ and $\E B=\E[\max_i Z_i]$; integrability of the maximum follows by bounding its absolute value by $\sum_i |Z_i|$. Let $c=\sqrt{G_{M-1}}$. The two-point estimates give $B\le c\sqrt D$ on every component product, with strictness if all components are nonzero. If there is a zero component and at most $M-2$ others are nonzero, the bound with the floor gives strictness whenever $D>0$, since $G_j$ is strictly increasing in $j$. Thus
+\begin{equation}\label{eq:jensen}
+\E B\le c\E\sqrt D\le c\sqrt V.
+\end{equation}
+If no original arm is deterministic, each has a positive chance to select a nonzero component, so all do with positive probability, giving strictness in the first inequality. This proves the conjectured necessity of a deterministic arm.
+
+For the classification, assume equality and $V>0$. The second inequality in \eqref{eq:jensen} is Cauchy--Schwarz with the constant one, so $D=V$ almost surely; the first requires $B=c\sqrt D$ almost surely. Hence almost every component product has exactly one zero. There is already a deterministic arm, so all other arms select a nonzero component almost surely. Their component variances are independent and sum to the constant $V$. Each must be constant almost surely: for each coordinate, Fubini gives a fixed choice of the other coordinates for which the sum is $V$ for almost every choice in that coordinate. The constant is positive. In particular, for each remaining arm, $ab$ is a positive constant $d$ almost everywhere under $\nu$. This measure is equivalent to $\mu_+\otimes\mu_-$ on the positive quadrant. By fixing a $b>0$ in a full-measure section, $a$ is almost surely $d/b$ under $\mu_+$; by fixing an $a$ in a full-measure section, the same argument makes $b$ constant under $\mu_-$. There is no atom at zero for these arms, so each original law is a centered nondegenerate two-point law.
+
+The equality conditions for the two-point law with a floor now give \eqref{eq:cascade}. These conditions also prove sufficiency. Summing the variances $ks^2$ gives $V=M(M-1)s^2/2$, which determines $s$. If $V=0$ all arms are zero almost surely and \eqref{eq:bound} is an equality.
+
+\section{Consequences for attainment}
+
+\begin{corollary}\label{cor:count}
+At fixed $V>0$, if exactly $j\in\{1,\ldots,M-1\}$ arms are nondeterministic, the sharp maximum of $\E[\max_i Z_i]$ is $\sqrt{G_j V}$, attained only by the $j$-arm cascade with $M-j$ zero arms. If all $M$ arms are nondeterministic, the supremum is $\sqrt{G_{M-1}V}$ and is not attained.
+\end{corollary}
+\begin{proof}
+With at least one zero arm, keep just one zero and apply Theorem~\ref{thm:main} with $j+1$ arms. With no zero arm, the same theorem gives strictness. In an attaining $M$-arm cascade replace the zero arm by an independent symmetric $\pm\varepsilon$ with $0<\varepsilon<s$. The maximum is unchanged whenever some other arm is up and has conditional mean zero when all other arms are down. The expected maximum is thus unchanged, and multiplication of every arm by $\sqrt{V/(V+\varepsilon^2)}$ restores the variance budget. Letting $\varepsilon\downarrow0$ proves sharpness.
+\end{proof}
+
+\begin{corollary}\label{cor:stability}
+Fix $M\ge2$ and $V>0$. For any sequence of independent centered families with total variance $V$ and expected maxima tending to $\sqrt{G_{M-1}V}$, the minimum, over permutations of the marginals, of the sum of their squared quadratic Wasserstein distances to the cascade marginals in \eqref{eq:cascade} (including the zero arm) tends to zero. In particular, for a prescribed variance profile the bound can be approached only if the profile is a permutation of $(0,s^2,2s^2,\ldots,(M-1)s^2)$.
+\end{corollary}
+\begin{proof}
+From any subsequence extract a further subsequence whose marginal laws converge weakly, using tightness from the second-moment bound. The product laws converge to the product of the limits. Uniform integrability of the arms and their maximum follows from their bounded second moments, so the limits are centered and the expected maxima converge. Lower semicontinuity gives limiting total variance $V_*\le V$. Theorem~\ref{thm:main} forces $V_*=V$, since the limiting expected maximum is $\sqrt{G_{M-1}V}$. The limit is therefore a permuted cascade, and lower semicontinuity and equality of the sums force convergence of every individual second moment.
+
+Weak convergence and convergence of second moments give quadratic Wasserstein convergence: in the common-uniform quantile coupling, the coupled variables $Y_n$ converge almost surely to $Y$. Their bounded second moments give $L^1$ convergence. Truncating $Y$ and using Cauchy--Schwarz on its discarded tail gives $\E[Y_nY]\to\E[Y^2]$, hence $\E[(Y_n-Y)^2]\to0$. This applies to each marginal in the extracted subsequence. Since it applies to a further subsequence of every subsequence, the claimed minimum tends to zero. Second moments converge along the extracted subsequence, proving the assertion about a fixed profile.
+\end{proof}
+
+\section{Verification scope}
+
+In the \href{https://github.com/the-omega-institute/trureturing/blob/117b6475edd4a52d361ce38a587d1fcf21365c57/D5/S3/Estimation/WinnersBiasDeterministicArm.lean}{pinned Lean file}, \texttt{result} proves that equality for independent centered square-integrable real arms of positive total variance implies an almost surely zero arm. Strictness for a product of nondegenerate centered two-point arms is proved by \nolinkurl{two_point_product_mean_max_lt}. The full characterization \eqref{eq:cascade} and Corollaries~\ref{cor:count} and \ref{cor:stability} are written proofs. Exact rational computations check finite binary examples, attaining cascades, two-zero families and perturbations of the zero arm. The selected-arm gap in \cite[Appendix~D.5]{vbm} is a different functional from the expected maximum considered here.
+
+\begin{thebibliography}{9}
+\bibitem{vbm} I. Viakhirev, K. Borodin and G. Mkrtchian,
+\emph{Sharp Bounds on the Winner's Bias under Independent and Nonnegatively Correlated Noise}, arXiv:2610.31948v1 (2026).
+\url{https://arxiv.org/abs/2610.31948v1}.
+\bibitem{pinelis} I. Pinelis,
+\emph{Optimal two-value zero-mean disintegration of zero-mean random variables}, Electron. J. Probab. \textbf{14} (2009), 663--727.
+\url{https://doi.org/10.1214/EJP.v14-633}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
